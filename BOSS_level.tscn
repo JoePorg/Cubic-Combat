@@ -1,0 +1,377 @@
+[gd_scene load_steps=38 format=3 uid="uid://i3m1dwp4l8ax"]
+
+[ext_resource type="Material" uid="uid://yrmxgr26pk4l" path="res://levels/marble.tres" id="1_84pph"]
+[ext_resource type="PackedScene" uid="uid://ba4jmnekmlf6o" path="res://world_environment.tscn" id="1_nkdh4"]
+[ext_resource type="Script" uid="uid://dbtjsgcnax6w0" path="res://boss_level.gd" id="1_w6002"]
+[ext_resource type="Texture2D" uid="uid://c6up0ykq1lwfb" path="res://assets/textures/Wall 3.png" id="2_ukfng"]
+[ext_resource type="Texture2D" uid="uid://bwub3cu86bdmq" path="res://assets/textures/Wall 2.png" id="3_nkdh4"]
+[ext_resource type="PackedScene" uid="uid://dtw54p23rudk7" path="res://player.tscn" id="4_ukfng"]
+[ext_resource type="AudioStream" uid="uid://clvil71qwaj2f" path="res://assets/music/Locked In V2 (wav).wav" id="7_t3bxo"]
+[ext_resource type="PackedScene" uid="uid://bj3000kyoyd72" path="res://hud.tscn" id="8_mg0gt"]
+[ext_resource type="Script" uid="uid://dd40pijoi1eeh" path="res://boss.gd" id="9_620j4"]
+[ext_resource type="Texture2D" uid="uid://b5vuttc82e3w1" path="res://assets/textures/Red Eye.png" id="9_xlo8o"]
+[ext_resource type="Script" uid="uid://v482bg25k6aw" path="res://boss_bar.gd" id="11_1x8u6"]
+[ext_resource type="Texture2D" uid="uid://bew1qphut7tvn" path="res://assets/The Cube That Kills You.png" id="12_s3lmn"]
+[ext_resource type="Script" uid="uid://bcp5xj25f6qaf" path="res://boss_projectile_spawner.gd" id="13_ygihv"]
+[ext_resource type="AudioStream" uid="uid://ijb60r7jck5" path="res://assets/SFX/Gleamer Shoot.wav" id="14_qaijl"]
+[ext_resource type="AudioStream" uid="uid://cue0nq1j7opi0" path="res://assets/SFX/Cube Roar 1 V2.wav" id="15_qrwi7"]
+[ext_resource type="AudioStream" uid="uid://b6py6dujn04kr" path="res://assets/SFX/cube roar 2 V2.wav" id="16_2ajk2"]
+[ext_resource type="Script" uid="uid://bl2gfj2luhue7" path="res://idol_spawner.gd" id="17_rugju"]
+[ext_resource type="Shader" uid="uid://dcko35tc4k343" path="res://energy-shield-cdd6d7f4593325ec5ae01e268a3fb9e5bf764d33/addons/nojoule-energy-shield/shield.gdshader" id="17_vkwy1"]
+[ext_resource type="Texture2D" uid="uid://dnqegf8mxqli" path="res://energy-shield-cdd6d7f4593325ec5ae01e268a3fb9e5bf764d33/addons/nojoule-energy-shield/shield_noise.tres" id="18_ir46h"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_w6002"]
+vertices = PackedVector3Array(-50, 101.5, -50, -50, 101.5, 50, 50, 101.5, 50, 50, 101.5, -50, -48.75, 0.5, -1.25, -11, 0.5, -0.75, -10.5, 0.5, -4.25, -4.25, 0.5, -10.5, -0.75, 0.5, -11, -1.25, 0.5, -48.75, -8.5, 0.5, -7.25, -48.75, 0.5, -48.75, 0.75, 0.5, -11, 1.25, 0.5, -48.75, 4.25, 0.5, -10.5, 10.5, 0.5, -4.25, 10.75, 0.5, -2, 49, 0.5, -2.25, 7.25, 0.5, -8.5, 49, 0.5, -48.75, -7, 4.5, 6, -3.75, 4.5, 8.5, -1.25, 4.5, 9, 6, 4.5, 7, 8.5, 4.5, 3.75, 9, 4.5, 1.25, 7, 4.5, -6, 3.75, 4.5, -8.5, 1.25, 4.5, -9, 8.5, 4.5, -3.75, -6, 4.5, -7, -8.5, 4.5, -3.75, -9, 4.5, -1.25, -3.75, 4.5, -8.5, -8.5, 4.5, 3.75, 3.75, 4.5, 8.5, 10.75, 0.5, 2, 49, 0.5, 2.25, -48.75, 0.5, 1.25, -11, 0.5, 0.75, -2.25, 0.5, 45, 0, 0.5, 45, 0, 0.5, 11, -4.25, 0.5, 10.5, -10.5, 0.5, 4.25, -3, 0.5, 45.75, -7.25, 0.5, 8.5, -3, 0.5, 49, -48.75, 0.5, 49, 2.25, 0.75, 47, -1, 1, 47, -1, 1, 49, 49, 0.5, 49, 1.1666679, 1, 47, 3.8387108, 0.5, 49, 2.25, 0.5, 45, 4.25, 0.5, 10.5, 10.5, 0.5, 4.25, 7.25, 0.5, 8.5, 2.75, 0.5, 46.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(6, 5, 4), PackedInt32Array(9, 8, 7), PackedInt32Array(4, 10, 6), PackedInt32Array(7, 10, 9), PackedInt32Array(9, 10, 11), PackedInt32Array(11, 10, 4), PackedInt32Array(8, 9, 12), PackedInt32Array(12, 9, 13), PackedInt32Array(14, 12, 13), PackedInt32Array(15, 17, 16), PackedInt32Array(13, 18, 14), PackedInt32Array(15, 18, 17), PackedInt32Array(17, 18, 19), PackedInt32Array(19, 18, 13), PackedInt32Array(22, 21, 20), PackedInt32Array(25, 24, 23), PackedInt32Array(27, 26, 28), PackedInt32Array(28, 26, 29), PackedInt32Array(28, 29, 25), PackedInt32Array(31, 30, 32), PackedInt32Array(32, 30, 33), PackedInt32Array(32, 33, 28), PackedInt32Array(20, 34, 32), PackedInt32Array(23, 35, 22), PackedInt32Array(23, 22, 25), PackedInt32Array(25, 22, 20), PackedInt32Array(25, 20, 32), PackedInt32Array(25, 32, 28), PackedInt32Array(16, 17, 36), PackedInt32Array(36, 17, 37), PackedInt32Array(39, 38, 5), PackedInt32Array(5, 38, 4), PackedInt32Array(41, 40, 42), PackedInt32Array(42, 40, 43), PackedInt32Array(38, 39, 44), PackedInt32Array(40, 45, 43), PackedInt32Array(43, 45, 46), PackedInt32Array(45, 47, 46), PackedInt32Array(46, 47, 44), PackedInt32Array(44, 47, 38), PackedInt32Array(38, 47, 48), PackedInt32Array(50, 53, 51), PackedInt32Array(51, 53, 49), PackedInt32Array(51, 49, 54), PackedInt32Array(54, 49, 52), PackedInt32Array(41, 42, 55), PackedInt32Array(55, 42, 56), PackedInt32Array(57, 37, 58), PackedInt32Array(58, 37, 59), PackedInt32Array(59, 37, 52), PackedInt32Array(55, 56, 59), PackedInt32Array(59, 56, 58), PackedInt32Array(52, 49, 59), PackedInt32Array(57, 36, 37)]
+agent_height = 5.0
+agent_radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t3bxo"]
+albedo_texture = ExtResource("2_ukfng")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mg0gt"]
+albedo_texture = ExtResource("3_nkdh4")
+metallic = 0.1
+metallic_specular = 0.08
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6nfl"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 10.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_84pph"]
+material = SubResource("StandardMaterial3D_d6nfl")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vkwy1"]
+albedo_color = Color(0, 0, 0, 1)
+roughness = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_620j4"]
+material = SubResource("StandardMaterial3D_vkwy1")
+size = Vector3(10, 10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1x8u6"]
+size = Vector3(10, 10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ir46h"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.78431374)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1x8u6"]
+material = SubResource("StandardMaterial3D_ir46h")
+size = Vector3(10.01, 10.01, 10.01)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s3lmn"]
+bg_color = Color(0.07450981, 0.07450981, 0.07450981, 0.5882353)
+expand_margin_left = 15.0
+expand_margin_top = 15.0
+expand_margin_right = 15.0
+expand_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ygihv"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1x8u6"]
+bg_color = Color(1, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qrwi7"]
+bg_color = Color(0, 1, 1, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qrwi7"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("14_qaijl")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qaijl"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("15_qrwi7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_didu8"]
+render_priority = 0
+shader = ExtResource("17_vkwy1")
+shader_parameter/_quantization = true
+shader_parameter/_steps_quantization = 20
+shader_parameter/_object_scale = 1.0
+shader_parameter/_object_size = 10.0
+shader_parameter/_only_on_wave_visibility = false
+shader_parameter/_start_falloff_visibility = 0.5
+shader_parameter/_end_falloff_visibility = 0.3
+shader_parameter/_time_multiplier_activation = 2.0
+shader_parameter/_distance_multiplier_activation = 1.0
+shader_parameter/_width_time_activation = 0.2
+shader_parameter/_enable_highlight_intersection = true
+shader_parameter/_width_highlight_intersection = 1.0
+shader_parameter/_noise_texture = ExtResource("18_ir46h")
+shader_parameter/_speed_noise = Vector2(0.02, 0.02)
+shader_parameter/_origin_generate = Vector3(0, 0.5, 0)
+shader_parameter/_time_generate = 1.0
+shader_parameter/_thickness_generate = 0.25
+shader_parameter/_collapse = false
+shader_parameter/_color_shield = Color(0.26, 0.975, 1, 1)
+shader_parameter/_color_brightness_shield = 15.0
+shader_parameter/_intensity_shield = 2.30000003427276
+shader_parameter/glow_enabled = true
+shader_parameter/glow_strength = 0.2
+shader_parameter/_active_static = true
+shader_parameter/_origin_static = Vector3(0, 0.5, 0)
+shader_parameter/_speed_static = 0.1
+shader_parameter/_frequency_static = 80.0
+shader_parameter/_amplitude_static = 0.002
+shader_parameter/_normal_amplitude_static = 0.002
+shader_parameter/_effect_radius_static = 1.2
+shader_parameter/_active_static_offset_hl = true
+shader_parameter/_strength_static_offset_hl = 1.0
+shader_parameter/_intensity_static_offset_hl = 5.0
+shader_parameter/_relative_origin_static = true
+shader_parameter/_origin_impact = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/_time_impact = PackedFloat32Array(0, 0, 0, 0, 0)
+shader_parameter/_frequency_impact = 20.0
+shader_parameter/_waves_impact = 0.0
+shader_parameter/_fade_waves_impact = 2.0
+shader_parameter/_amplitude_impact = 0.02
+shader_parameter/_normal_amplitude_impact = 0.05
+shader_parameter/_radius_impact = 1.0
+shader_parameter/_active_impact_offset_hl = true
+shader_parameter/_strength_impact_offset_hl = 1.0
+shader_parameter/_intensity_impact_offset_hl = 5.0
+shader_parameter/_relative_origin_impact = false
+shader_parameter/_active_border = true
+shader_parameter/_intensity_border = 5.0
+shader_parameter/_percentage_border = 0.1
+shader_parameter/_show_normals = false
+
+[sub_resource type="BoxMesh" id="BoxMesh_rugju"]
+material = SubResource("ShaderMaterial_didu8")
+size = Vector3(10.5, 10.5, 10.5)
+
+[node name="Boss Level" type="Node3D"]
+script = ExtResource("1_w6002")
+
+[node name="WorldEnvironment" parent="." instance=ExtResource("1_nkdh4")]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_w6002")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D"]
+use_collision = true
+collision_layer = 35
+
+[node name="Box" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+size = Vector3(102, 102, 102)
+material = ExtResource("1_84pph")
+
+[node name="Void" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+operation = 2
+size = Vector3(100, 100, 100)
+material = ExtResource("1_84pph")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+radius = 10.0
+height = 10.0
+sides = 16
+material = SubResource("StandardMaterial3D_t3bxo")
+
+[node name="Spawn" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48)
+size = Vector3(4, 1, 4)
+material = SubResource("StandardMaterial3D_mg0gt")
+
+[node name="Red Light" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 98, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 300.0
+light_indirect_energy = 300.0
+light_volumetric_fog_energy = 5.0
+light_size = 1.0
+shadow_enabled = true
+shadow_bias = 0.135
+shadow_opacity = 0.87
+spot_range = 120.0
+spot_angle = 50.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Red Light"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+mesh = SubResource("SphereMesh_84pph")
+
+[node name="Player Controller" parent="." instance=ExtResource("4_ukfng")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 48)
+
+[node name="Boss Theme" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_t3bxo")
+
+[node name="HUD" parent="." instance=ExtResource("8_mg0gt")]
+
+[node name="Start Timer" type="Timer" parent="."]
+wait_time = 4.800000000000001
+one_shot = true
+
+[node name="BOSS" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
+collision_layer = 17
+collision_mask = 17
+script = ExtResource("9_620j4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BOSS"]
+mesh = SubResource("BoxMesh_620j4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BOSS"]
+shape = SubResource("BoxShape3D_1x8u6")
+
+[node name="Sprite3D" type="Sprite3D" parent="BOSS"]
+transform = Transform3D(7, 0, 0, 0, 8, 0, 0, 0, 7, 0, 0, 5.1)
+texture_filter = 0
+texture = ExtResource("9_xlo8o")
+
+[node name="Hit Mesh" type="MeshInstance3D" parent="BOSS"]
+mesh = SubResource("BoxMesh_1x8u6")
+
+[node name="Hit Mesh Timer" type="Timer" parent="BOSS"]
+wait_time = 0.15
+one_shot = true
+
+[node name="Boss Bar" type="ProgressBar" parent="BOSS"]
+process_mode = 3
+z_index = 2
+custom_minimum_size = Vector2(1000, 50)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 100.0
+offset_right = 500.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_s3lmn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ygihv")
+max_value = 300.0
+value = 100.0
+show_percentage = false
+script = ExtResource("11_1x8u6")
+
+[node name="TextureRect" type="TextureRect" parent="BOSS/Boss Bar"]
+z_index = 5
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -20.0
+offset_right = -330.0
+offset_bottom = -15.0
+grow_horizontal = 2
+scale = Vector2(8, 8)
+texture = ExtResource("12_s3lmn")
+stretch_mode = 4
+
+[node name="Boss Bar2" type="ProgressBar" parent="BOSS"]
+process_mode = 3
+z_index = 3
+custom_minimum_size = Vector2(1000, 50)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 100.0
+offset_right = 500.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_1x8u6")
+max_value = 300.0
+value = 100.0
+show_percentage = false
+script = ExtResource("11_1x8u6")
+
+[node name="Boss Bar3" type="ProgressBar" parent="BOSS"]
+process_mode = 3
+z_index = 4
+custom_minimum_size = Vector2(1000, 50)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 100.0
+offset_right = 500.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_qrwi7")
+max_value = 300.0
+value = 100.0
+show_percentage = false
+script = ExtResource("11_1x8u6")
+
+[node name="First Cooldown" type="Timer" parent="BOSS"]
+wait_time = 2.0
+one_shot = true
+
+[node name="Attack Cooldown" type="Timer" parent="BOSS"]
+wait_time = 2.0
+one_shot = true
+
+[node name="Boss Projectile Spawner" type="Node3D" parent="BOSS"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.2)
+script = ExtResource("13_ygihv")
+
+[node name="Projectile Interval" type="Timer" parent="BOSS/Boss Projectile Spawner"]
+wait_time = 0.1
+one_shot = true
+
+[node name="Shoot" type="AudioStreamPlayer3D" parent="BOSS/Boss Projectile Spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.2)
+stream = SubResource("AudioStreamRandomizer_qrwi7")
+pitch_scale = 0.7
+max_polyphony = 20
+
+[node name="Attack 1 Duration" type="Timer" parent="BOSS"]
+wait_time = 5.0
+one_shot = true
+
+[node name="Attack 2 Duration" type="Timer" parent="BOSS"]
+wait_time = 7.0
+one_shot = true
+
+[node name="Attack 2 Winddown" type="Timer" parent="BOSS"]
+wait_time = 2.0
+one_shot = true
+
+[node name="Attack Sound" type="AudioStreamPlayer3D" parent="BOSS"]
+stream = SubResource("AudioStreamRandomizer_qaijl")
+unit_size = 30.0
+max_db = 0.0
+max_distance = 300.0
+
+[node name="Shield Sound" type="AudioStreamPlayer3D" parent="BOSS"]
+stream = ExtResource("16_2ajk2")
+unit_size = 30.0
+max_db = 0.0
+max_distance = 300.0
+
+[node name="Shield" type="MeshInstance3D" parent="BOSS"]
+mesh = SubResource("BoxMesh_rugju")
+
+[node name="Idol Spawner" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
+script = ExtResource("17_rugju")
+
+[connection signal="finished" from="Boss Theme" to="." method="_on_boss_theme_finished"]
+[connection signal="timeout" from="Start Timer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="Start Timer" to="BOSS" method="_on_start_timer_timeout"]
+[connection signal="timeout" from="BOSS/Hit Mesh Timer" to="BOSS" method="_on_hit_mesh_timer_timeout"]
+[connection signal="timeout" from="BOSS/First Cooldown" to="BOSS" method="_on_first_cooldown_timeout"]
+[connection signal="timeout" from="BOSS/First Cooldown" to="BOSS/Boss Projectile Spawner" method="_on_first_cooldown_timeout"]
+[connection signal="timeout" from="BOSS/Attack Cooldown" to="BOSS" method="_on_attack_cooldown_timeout"]
+[connection signal="timeout" from="BOSS/Boss Projectile Spawner/Projectile Interval" to="BOSS/Boss Projectile Spawner" method="_on_projectile_interval_timeout"]
+[connection signal="timeout" from="BOSS/Attack 1 Duration" to="BOSS" method="_on_attack_1_duration_timeout"]
+[connection signal="timeout" from="BOSS/Attack 2 Duration" to="BOSS" method="_on_attack_2_duration_timeout"]
+[connection signal="timeout" from="BOSS/Attack 2 Winddown" to="BOSS" method="_on_attack_2_winddown_timeout"]

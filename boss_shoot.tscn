@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://c14efbcchod6y"]
+
+[ext_resource type="AudioStream" uid="uid://ijb60r7jck5" path="res://assets/SFX/Gleamer Shoot.wav" id="1_d1ad4"]
+[ext_resource type="Script" uid="uid://dl6ooq5ujg41b" path="res://boss_shoot.gd" id="2_3x7lh"]
+
+[node name="Boss Shoot" type="AudioStreamPlayer"]
+stream = ExtResource("1_d1ad4")
+pitch_scale = 0.7
+script = ExtResource("2_3x7lh")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

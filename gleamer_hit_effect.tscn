@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://dpp1j533hxj2l"]
+
+[ext_resource type="Script" uid="uid://bycw40idqgmpl" path="res://gleamer_hit_effect.gd" id="1_upr8q"]
+[ext_resource type="Material" uid="uid://d21g8h0v4r6fn" path="res://levels/yellow_ball.tres" id="1_yc3us"]
+
+[sub_resource type="Curve" id="Curve_upr8q"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.50000006, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_w6y2h"]
+curve = SubResource("Curve_upr8q")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hf4os"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+initial_velocity_min = 7.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.099999994
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_w6y2h")
+
+[sub_resource type="SphereMesh" id="SphereMesh_helbw"]
+material = ExtResource("1_yc3us")
+
+[node name="Gleamer Hit Effect" type="Node3D"]
+script = ExtResource("1_upr8q")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 6
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_hf4os")
+draw_pass_1 = SubResource("SphereMesh_helbw")
+
+[connection signal="finished" from="GPUParticles3D" to="." method="_on_gpu_particles_3d_finished"]

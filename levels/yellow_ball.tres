@@ -1,0 +1,30 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://d21g8h0v4r6fn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7vdud"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 0.92156863, 1)
+grow = true
+grow_amount = 0.07
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_7vdud")
+transparency = 1
+cull_mode = 1
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 2.0
+rim_enabled = true
+rim_tint = 1.0
+refraction_scale = 1.0
+grow_amount = 0.2
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(1, 1, 0.92156863, 1)
+stencil_outline_thickness = 0.07

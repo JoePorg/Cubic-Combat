@@ -1,0 +1,73 @@
+[gd_scene load_steps=9 format=3 uid="uid://btsqtk5gyus3h"]
+
+[ext_resource type="Script" uid="uid://b84nmyol27hu8" path="res://idol_death_effect.gd" id="1_njd3b"]
+[ext_resource type="AudioStream" uid="uid://cjfelteauaiv" path="res://assets/SFX/Gleamer Death.wav" id="3_j32xe"]
+
+[sub_resource type="Curve" id="Curve_lpdhg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7526316, 0.035019517), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dvijq"]
+curve = SubResource("Curve_lpdhg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hs7rv"]
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, 0, 0)
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_dvijq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7vdud"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0.11764706, 0.19607843, 1)
+grow = true
+grow_amount = 0.15
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ass1y"]
+next_pass = SubResource("StandardMaterial3D_7vdud")
+transparency = 1
+cull_mode = 1
+albedo_color = Color(0, 1, 1, 1)
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 2.0
+rim_enabled = true
+rim_tint = 1.0
+refraction_scale = 1.0
+grow_amount = 0.2
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(0, 0.11764706, 0.19607843, 1)
+stencil_outline_thickness = 0.15
+
+[sub_resource type="SphereMesh" id="SphereMesh_bualu"]
+material = SubResource("StandardMaterial3D_ass1y")
+
+[node name="Idol Death Effect" type="Node3D"]
+script = ExtResource("1_njd3b")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 12
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_hs7rv")
+draw_pass_1 = SubResource("SphereMesh_bualu")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_j32xe")
+max_distance = 120.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+
+[connection signal="finished" from="AudioStreamPlayer3D" to="." method="_on_audio_stream_player_3d_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

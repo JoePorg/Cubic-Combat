@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3 uid="uid://fcs135nbq17a"]
+
+[ext_resource type="Script" uid="uid://b4a8j1rn3ufyh" path="res://assets/scripts/enemies/gleamer/projectile_1.gd" id="1_3b0hv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a7ffc"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.11764706, 0, 0.09019608, 1)
+grow = true
+grow_amount = 0.05
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3b0hv"]
+next_pass = SubResource("StandardMaterial3D_a7ffc")
+albedo_color = Color(1, 0, 1, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 2.0
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(0.11764706, 0, 0.09019608, 1)
+stencil_outline_thickness = 0.05
+
+[sub_resource type="SphereMesh" id="SphereMesh_ypg35"]
+material = SubResource("StandardMaterial3D_3b0hv")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0fnum"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3b0hv"]
+radius = 1.0
+
+[node name="Projectile 1" type="CharacterBody3D"]
+process_mode = 3
+collision_layer = 0
+collision_mask = 40
+script = ExtResource("1_3b0hv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_ypg35")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_0fnum")
+
+[node name="HitBox" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox"]
+shape = SubResource("SphereShape3D_3b0hv")
+
+[node name="Timer" type="Timer" parent="."]
+process_mode = 3
+wait_time = 0.5
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b1en3rcu7f6uw"]
+
+[resource]
+no_depth_test = true
+shading_mode = 0

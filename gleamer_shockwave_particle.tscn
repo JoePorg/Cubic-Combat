@@ -1,0 +1,58 @@
+[gd_scene load_steps=13 format=3 uid="uid://bdrtmym405yjp"]
+
+[ext_resource type="Texture2D" uid="uid://o21cjfbs65ba" path="res://assets/textures/Shockwave.png" id="1_2vq63"]
+
+[sub_resource type="Curve" id="Curve_2vq63"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2xrl1"]
+curve = SubResource("Curve_2vq63")
+
+[sub_resource type="Gradient" id="Gradient_uhadv"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_frg52"]
+gradient = SubResource("Gradient_uhadv")
+
+[sub_resource type="Gradient" id="Gradient_jo8e2"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ych5w"]
+gradient = SubResource("Gradient_jo8e2")
+
+[sub_resource type="Curve" id="Curve_2xrl1"]
+_data = [Vector2(0, 0), 0.0, 3.3947427, 0, 0, Vector2(0.22631578, 1), -0.20116998, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_uhadv"]
+curve = SubResource("Curve_2xrl1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_frg52"]
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_uhadv")
+color_ramp = SubResource("GradientTexture1D_ych5w")
+color_initial_ramp = SubResource("GradientTexture1D_frg52")
+alpha_curve = SubResource("CurveTexture_2xrl1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jo8e2"]
+transparency = 1
+shading_mode = 2
+albedo_texture = ExtResource("1_2vq63")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ych5w"]
+material = SubResource("StandardMaterial3D_jo8e2")
+
+[node name="Gleamer Shockwave Particle" type="Node3D"]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+amount = 1
+lifetime = 3.0
+process_material = SubResource("ParticleProcessMaterial_frg52")
+draw_pass_1 = SubResource("QuadMesh_ych5w")

@@ -1,0 +1,110 @@
+[gd_scene load_steps=19 format=3 uid="uid://cgmi1mapr0fvl"]
+
+[ext_resource type="PackedScene" uid="uid://ba4jmnekmlf6o" path="res://world_environment.tscn" id="1_gojnm"]
+[ext_resource type="PackedScene" uid="uid://dtw54p23rudk7" path="res://player.tscn" id="2_1c2mv"]
+[ext_resource type="Texture2D" uid="uid://e04xi3khquiq" path="res://assets/textures/kenney-green-checkerboar-cc0.png" id="3_sb12i"]
+[ext_resource type="Texture2D" uid="uid://gtl6ovlrak8v" path="res://assets/textures/kenney-grey-checkerboard-cc0.png" id="4_gbhdq"]
+[ext_resource type="Texture2D" uid="uid://da3xoxkty1ihh" path="res://assets/textures/kenney-orange-checkerboard-cc0.png" id="5_y646j"]
+[ext_resource type="PackedScene" uid="uid://co3x6gkx1pte5" path="res://test_enemy.tscn" id="6_e7anx"]
+[ext_resource type="PackedScene" uid="uid://bj3000kyoyd72" path="res://hud.tscn" id="7_ur00s"]
+[ext_resource type="PackedScene" uid="uid://bgh1cp4bd6t03" path="res://enemy_1.tscn" id="8_wndkh"]
+
+[sub_resource type="Environment" id="Environment_f7g2b"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_e7anx"]
+vertices = PackedVector3Array(-16, -0.07275534, -23.5, -15.5, -0.07275534, -24, -24, -0.07275534, -24, -24, -0.07275534, -10.75, -16, -0.07275534, -10.75, -3.75, -0.07275534, -8.75, -5, 0.17724466, -8, -6.25, -0.07275534, 5, -6.25, -0.07275534, 6.25, 24, -0.07275534, 6, 24, -0.07275534, -24, -3.75, -0.07275534, -23.5, -4.25, -0.07275534, -24, -13.75, -0.07275534, -21.25, -13.75, -0.07275534, -13.75, -6, -0.07275534, -13.75, -6, -0.07275534, -21.25, -14, 1.4272447, -10.75, -6, 1.4272447, -10.75, -6, 5.4272447, -20, -14, 5.4272447, -20, -13.025, 4.6772447, -19.025, -6.984951, 4.6772447, -18.98105, -24, -0.07275534, 10, -23.5, -0.07275534, 10, -23.5, -0.07275534, 4.75, -16, -0.07275534, -8.75, -15, 0.42724466, -8.25, -22.75, -0.07275534, 4, -17.514927, -0.07275534, -7.009077, -15, -0.07275534, 4, -16.025, -0.07275534, -4.0249996, -6, 0.42724466, -8.75, -14, 0.42724466, -8.75, -7, -0.07275534, 4, -13.025, -0.07275534, -7.0249996, -21.5, 2.9272447, 6, -21.5, 2.9272447, 14, -8.5, 2.9272447, 14, -8.5, 2.9272447, 6, -7.25, -0.07275534, 16.25, -8.75, -0.07275534, 16.25, -8.5, -0.07275534, 24, -6.25, -0.07275534, 15.25, 24, -0.07275534, 24, -21.25, -0.07275534, 6.25, -21.25, -0.07275534, 14, -8.5, -0.07275534, 14, -8.5, -0.07275534, 6.25, -23.5, -0.07275534, 15.5, -24, -0.07275534, 24, -22.75, -0.07275534, 16.25)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(6, 5, 7), PackedInt32Array(7, 5, 8), PackedInt32Array(8, 5, 9), PackedInt32Array(11, 10, 5), PackedInt32Array(5, 10, 9), PackedInt32Array(11, 12, 10), PackedInt32Array(16, 15, 13), PackedInt32Array(13, 15, 14), PackedInt32Array(19, 21, 20), PackedInt32Array(20, 21, 17), PackedInt32Array(17, 22, 18), PackedInt32Array(18, 22, 19), PackedInt32Array(19, 22, 21), PackedInt32Array(21, 22, 17), PackedInt32Array(24, 23, 25), PackedInt32Array(25, 23, 3), PackedInt32Array(3, 4, 26), PackedInt32Array(25, 3, 28), PackedInt32Array(28, 29, 27), PackedInt32Array(27, 29, 26), PackedInt32Array(26, 29, 3), PackedInt32Array(3, 29, 28), PackedInt32Array(30, 31, 27), PackedInt32Array(27, 31, 28), PackedInt32Array(28, 31, 30), PackedInt32Array(33, 17, 32), PackedInt32Array(32, 17, 18), PackedInt32Array(6, 7, 34), PackedInt32Array(34, 35, 6), PackedInt32Array(6, 35, 32), PackedInt32Array(32, 35, 33), PackedInt32Array(33, 35, 27), PackedInt32Array(27, 35, 30), PackedInt32Array(30, 35, 34), PackedInt32Array(39, 38, 36), PackedInt32Array(36, 38, 37), PackedInt32Array(42, 41, 40), PackedInt32Array(40, 43, 42), PackedInt32Array(42, 43, 44), PackedInt32Array(8, 9, 43), PackedInt32Array(43, 9, 44), PackedInt32Array(48, 47, 45), PackedInt32Array(45, 47, 46), PackedInt32Array(24, 49, 23), PackedInt32Array(23, 49, 50), PackedInt32Array(41, 42, 51), PackedInt32Array(51, 42, 50), PackedInt32Array(50, 49, 51)]
+agent_height = 2.0
+agent_radius = 1.0
+agent_max_climb = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lnbra"]
+albedo_texture = ExtResource("3_sb12i")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_6emce"]
+material = SubResource("StandardMaterial3D_lnbra")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sb12i"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_58smv"]
+albedo_texture = ExtResource("4_gbhdq")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_a25ih"]
+material = SubResource("StandardMaterial3D_58smv")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lowby"]
+size = Vector3(15, 7, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_38et7"]
+albedo_texture = ExtResource("5_y646j")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_b7ax5"]
+material = SubResource("StandardMaterial3D_38et7")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" parent="." instance=ExtResource("1_gojnm")]
+environment = SubResource("Environment_f7g2b")
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("2_1c2mv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.89548, -0.2598473, 0.3613793, -0.37423435, -4.0535063e-08, 0.9273342, -0.24096528, -0.9656497, -0.09724382, 0, 20, 0.025)
+
+[node name="enemy" parent="." instance=ExtResource("6_e7anx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1, 0)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_e7anx")
+
+[node name="Test Floor" type="StaticBody3D" parent="NavigationRegion3D"]
+collision_layer = 33
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Test Floor"]
+transform = Transform3D(50, 0, 0, 0, 1, 0, 0, 0, 50, 0, -1, 0)
+mesh = SubResource("BoxMesh_6emce")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Test Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_sb12i")
+
+[node name="Test Ramp" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 10)
+collision_layer = 33
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Test Ramp"]
+transform = Transform3D(15, 0, 0, 0, 7, 0, 0, 0, 10, 0, -1, 0)
+mesh = SubResource("BoxMesh_a25ih")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Test Ramp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_lowby")
+
+[node name="Test Ramp2" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(-4.0236547e-08, 1.70794e-08, 1, 0.39073113, 0.92050487, 0, -0.92050487, 0.39073113, -4.371139e-08, -10, 0, -15)
+collision_layer = 33
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Test Ramp2"]
+transform = Transform3D(15, 0, 0, 0, 7, 0, 0, 0, 10, 0, -1, 0)
+mesh = SubResource("BoxMesh_b7ax5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Test Ramp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_lowby")
+
+[node name="HUD" parent="." instance=ExtResource("7_ur00s")]
+
+[node name="Enemy 1" parent="." instance=ExtResource("8_wndkh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -20)
+SPEED = 5.0

@@ -1,0 +1,89 @@
+[gd_scene load_steps=11 format=3 uid="uid://co3x6gkx1pte5"]
+
+[ext_resource type="Texture2D" uid="uid://gtl6ovlrak8v" path="res://assets/textures/kenney-grey-checkerboard-cc0.png" id="1_ghv5c"]
+[ext_resource type="Script" uid="uid://dmoqnp3wpfe2y" path="res://assets/scripts/enemies/test enemy/test_enemy.gd" id="1_yikbh"]
+[ext_resource type="Script" uid="uid://cejw51b5dpbnc" path="res://assets/scripts/enemies/test enemy/test_attack.gd" id="3_x4eh8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yikbh"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.05
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4eh8"]
+next_pass = SubResource("StandardMaterial3D_yikbh")
+albedo_texture = ExtResource("1_ghv5c")
+uv1_triplanar = true
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.05
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bu0v1"]
+material = SubResource("StandardMaterial3D_x4eh8")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwpo4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yikbh"]
+radius = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yikbh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x4eh8"]
+
+[node name="Test Enemy" type="CharacterBody3D" groups=["Enemy"]]
+collision_layer = 17
+collision_mask = 17
+script = ExtResource("1_yikbh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_bu0v1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_iwpo4")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+debug_enabled = true
+
+[node name="Attack Range Detect" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Attack Range Detect"]
+shape = SubResource("SphereShape3D_yikbh")
+
+[node name="Retarget_Timer" type="Timer" parent="."]
+wait_time = 0.2
+
+[node name="Attack Timer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="Test Attack" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("3_x4eh8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Test Attack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+shape = SubResource("BoxShape3D_yikbh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Test Attack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+mesh = SubResource("BoxMesh_x4eh8")
+
+[node name="Telegraph" type="Timer" parent="."]
+wait_time = 1.2
+
+[connection signal="area_entered" from="Attack Range Detect" to="." method="_on_attack_range_detect_area_entered"]
+[connection signal="area_entered" from="Attack Range Detect" to="Test Attack" method="_on_attack_range_detect_area_entered"]
+[connection signal="area_exited" from="Attack Range Detect" to="Test Attack" method="_on_attack_range_detect_area_exited"]
+[connection signal="body_entered" from="Attack Range Detect" to="." method="_on_attack_range_detect_body_entered"]
+[connection signal="timeout" from="Retarget_Timer" to="." method="_on_retarget_timer_timeout"]
+[connection signal="timeout" from="Attack Timer" to="Test Attack" method="_on_attack_timer_timeout"]
+[connection signal="area_entered" from="Test Attack" to="." method="_on_test_attack_area_entered"]
+[connection signal="timeout" from="Telegraph" to="Test Attack" method="_on_telegraph_timeout"]

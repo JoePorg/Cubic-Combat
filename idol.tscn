@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://chqnqeiyfidd7"]
+
+[ext_resource type="Script" uid="uid://bd82qmtew8wl6" path="res://idol.gd" id="1_pynui"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpjkc"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0.11764706, 0.19607843, 1)
+grow = true
+grow_amount = 0.15
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pynui"]
+next_pass = SubResource("StandardMaterial3D_kpjkc")
+albedo_color = Color(0, 1, 1, 1)
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 2.0
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(0, 0.11764706, 0.19607843, 1)
+stencil_outline_thickness = 0.15
+
+[sub_resource type="SphereMesh" id="SphereMesh_lack3"]
+material = SubResource("StandardMaterial3D_pynui")
+radius = 1.5
+height = 3.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nml7o"]
+radius = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lack3"]
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_nml7o"]
+material = SubResource("StandardMaterial3D_lack3")
+radius = 1.7
+height = 3.4
+
+[node name="Idol" type="CharacterBody3D"]
+collision_layer = 17
+collision_mask = 17
+script = ExtResource("1_pynui")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_lack3")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_nml7o")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_nml7o")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

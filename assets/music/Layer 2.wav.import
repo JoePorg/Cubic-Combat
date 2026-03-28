@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://lg20nmxph5gp"
+path="res://.godot/imported/Layer 2.wav-39fa4f9d5ae57913a9792597be3d490e.sample"
+
+[deps]
+
+source_file="res://assets/music/Layer 2.wav"
+dest_files=["res://.godot/imported/Layer 2.wav-39fa4f9d5ae57913a9792597be3d490e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

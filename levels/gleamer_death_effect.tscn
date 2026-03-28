@@ -1,0 +1,87 @@
+[gd_scene load_steps=12 format=3 uid="uid://bgcdk8odnnlh"]
+
+[ext_resource type="Script" uid="uid://cdgw80msj7kro" path="res://levels/gleamer_death_effect.gd" id="1_abysn"]
+[ext_resource type="AudioStream" uid="uid://cjfelteauaiv" path="res://assets/SFX/Gleamer Death.wav" id="2_pvum5"]
+[ext_resource type="Material" uid="uid://d21g8h0v4r6fn" path="res://levels/yellow_ball.tres" id="2_x65hd"]
+[ext_resource type="Texture2D" uid="uid://bpfav76e5u5lt" path="res://assets/textures/IMG_3076.png" id="4_dvijq"]
+
+[sub_resource type="Curve" id="Curve_x65hd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7526316, 0.035019517), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dvijq"]
+curve = SubResource("Curve_x65hd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0uujp"]
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.5
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_dvijq")
+
+[sub_resource type="SphereMesh" id="SphereMesh_uuc5w"]
+material = ExtResource("2_x65hd")
+
+[sub_resource type="SphereMesh" id="SphereMesh_0uujp"]
+material = ExtResource("2_x65hd")
+
+[sub_resource type="Gradient" id="Gradient_663o1"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cebon"]
+gradient = SubResource("Gradient_663o1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.918239, 0.5314465)
+
+[node name="Gleamer Death Effect" type="Node3D"]
+script = ExtResource("1_abysn")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 12
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_0uujp")
+draw_pass_1 = SubResource("SphereMesh_uuc5w")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_pvum5")
+max_distance = 120.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = SubResource("SphereMesh_0uujp")
+
+[node name="Sprite3D" type="Sprite3D" parent="MeshInstance3D"]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+billboard = 1
+render_priority = 2
+texture = ExtResource("4_dvijq")
+
+[node name="Sprite3D2" type="Sprite3D" parent="MeshInstance3D"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+billboard = 1
+render_priority = 1
+texture = SubResource("GradientTexture2D_cebon")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="MeshInstance3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+light_color = Color(1, 1, 0, 1)
+light_energy = 0.5
+light_size = 3.0
+omni_range = 6.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="."]
+wait_time = 0.1
+
+[connection signal="finished" from="GPUParticles3D" to="." method="_on_gpu_particles_3d_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

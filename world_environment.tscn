@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://ba4jmnekmlf6o"]
+
+[sub_resource type="Environment" id="Environment_te0mf"]
+background_mode = 1
+ambient_light_color = Color(0.33660764, 0.3366076, 0.3366076, 1)
+ambient_light_energy = 1.2
+glow_enabled = true
+volumetric_fog_density = 0.005
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_te0mf"]
+
+[node name="WorldEnvironment" type="WorldEnvironment"]
+environment = SubResource("Environment_te0mf")
+camera_attributes = SubResource("CameraAttributesPractical_te0mf")

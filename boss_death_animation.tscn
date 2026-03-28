@@ -1,0 +1,119 @@
+[gd_scene load_steps=15 format=3 uid="uid://dpcaixeopneyt"]
+
+[ext_resource type="Texture2D" uid="uid://b5vuttc82e3w1" path="res://assets/textures/Red Eye.png" id="1_opbrq"]
+[ext_resource type="Script" uid="uid://x1mnx4dpp82k" path="res://boss_death_animation.gd" id="1_qqap3"]
+[ext_resource type="AudioStream" uid="uid://dcxe7sdx7nnx6" path="res://assets/SFX/128301__xenonn__layered-gunshot-9.wav" id="3_tovpr"]
+[ext_resource type="AudioStream" uid="uid://dos1g86qvfpwo" path="res://assets/SFX/Cube Dying.wav" id="4_wphi7"]
+[ext_resource type="AudioStream" uid="uid://bha0k7o53uy3o" path="res://assets/SFX/105411__rendensh__explode3.ogg" id="5_mmcim"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mihky"]
+albedo_color = Color(0, 0, 0, 1)
+roughness = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_qqap3"]
+material = SubResource("StandardMaterial3D_mihky")
+size = Vector3(10, 10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_620j4"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.78431374)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tovpr"]
+material = SubResource("StandardMaterial3D_620j4")
+size = Vector3(10.01, 10.01, 10.01)
+
+[sub_resource type="Curve" id="Curve_qqap3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_tovpr"]
+curve = SubResource("Curve_qqap3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aplhr"]
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 10.0
+scale_curve = SubResource("CurveTexture_tovpr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qqap3"]
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_tovpr"]
+material = SubResource("StandardMaterial3D_qqap3")
+
+[node name="BDA" type="Node3D"]
+
+[node name="Boss Death Animation" type="CharacterBody3D" parent="."]
+script = ExtResource("1_qqap3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boss Death Animation"]
+mesh = SubResource("BoxMesh_qqap3")
+
+[node name="Sprite3D" type="Sprite3D" parent="Boss Death Animation"]
+transform = Transform3D(7, 0, 0, 0, 8, 0, 0, 0, 7, 0, 0, 5.1)
+texture_filter = 0
+texture = ExtResource("1_opbrq")
+
+[node name="Hit Mesh" type="MeshInstance3D" parent="Boss Death Animation"]
+mesh = SubResource("BoxMesh_tovpr")
+
+[node name="Timer" type="Timer" parent="Boss Death Animation"]
+wait_time = 0.5
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="Boss Death Animation"]
+wait_time = 0.5
+one_shot = true
+
+[node name="Start" type="Timer" parent="Boss Death Animation"]
+wait_time = 2.0
+one_shot = true
+
+[node name="Timer3" type="Timer" parent="Boss Death Animation"]
+wait_time = 15.0
+
+[node name="ColorRect" type="ColorRect" parent="Boss Death Animation"]
+z_index = 10
+offset_left = -96.0
+offset_top = -37.0
+offset_right = 2077.0
+offset_bottom = 1130.0
+mouse_filter = 2
+
+[node name="Timer4" type="Timer" parent="Boss Death Animation"]
+wait_time = 2.0
+one_shot = true
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.828958, 0)
+emitting = false
+amount = 12
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+trail_lifetime = 1.0
+process_material = SubResource("ParticleProcessMaterial_aplhr")
+draw_pass_1 = SubResource("SphereMesh_tovpr")
+
+[node name="FirstSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_tovpr")
+volume_db = -5.0
+pitch_scale = 0.3
+
+[node name="Charging" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_wphi7")
+volume_db = 5.0
+
+[node name="Explode" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_mmcim")
+
+[connection signal="timeout" from="Boss Death Animation/Timer" to="Boss Death Animation" method="_on_timer_timeout"]
+[connection signal="timeout" from="Boss Death Animation/Timer2" to="Boss Death Animation" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Boss Death Animation/Start" to="Boss Death Animation" method="_on_start_timeout"]
+[connection signal="timeout" from="Boss Death Animation/Timer3" to="Boss Death Animation" method="_on_timer_3_timeout"]
+[connection signal="timeout" from="Boss Death Animation/Timer4" to="Boss Death Animation" method="_on_timer_4_timeout"]
+[connection signal="finished" from="GPUParticles3D" to="Boss Death Animation" method="_on_gpu_particles_3d_finished"]

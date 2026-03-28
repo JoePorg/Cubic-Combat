@@ -1,0 +1,164 @@
+[gd_scene load_steps=19 format=3 uid="uid://b7ud46qvvrejc"]
+
+[ext_resource type="PackedScene" uid="uid://dtw54p23rudk7" path="res://player.tscn" id="1_djtih"]
+[ext_resource type="Script" uid="uid://cxfgxjvxade07" path="res://levels/test_level_2.gd" id="1_hw23t"]
+[ext_resource type="PackedScene" uid="uid://ba4jmnekmlf6o" path="res://world_environment.tscn" id="2_rp2j6"]
+[ext_resource type="Material" uid="uid://yrmxgr26pk4l" path="res://levels/marble.tres" id="3_o7bhh"]
+[ext_resource type="Texture2D" uid="uid://c6up0ykq1lwfb" path="res://assets/textures/Wall 3.png" id="3_rp2j6"]
+[ext_resource type="PackedScene" uid="uid://bj3000kyoyd72" path="res://hud.tscn" id="5_d6nfl"]
+[ext_resource type="Texture2D" uid="uid://bwub3cu86bdmq" path="res://assets/textures/Wall 2.png" id="5_r5uxk"]
+[ext_resource type="AudioStream" uid="uid://bpxa3c2l76c8t" path="res://assets/music/Layer 1.wav" id="8_mimsd"]
+[ext_resource type="PackedScene" uid="uid://bo0brqjnrfuwv" path="res://assets/Models/Cubic Combat Pistol Joined.glb" id="8_ryfec"]
+[ext_resource type="AudioStream" uid="uid://lg20nmxph5gp" path="res://assets/music/Layer 2.wav" id="9_ryfec"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_mimsd"]
+vertices = PackedVector3Array(-50, 101.45096, -50, -50, 101.45096, 50, 50, 101.45096, 50, 50, 101.45096, -50, -16.75, 0.45096207, -2.25, -16.75, 0.45096207, 0, -11, 0.45096207, 0, -10.5, 0.45096207, -4.25, 0, 0.45096207, -11, 0.25, 0.45096207, -16.75, -2.25, 0.45096207, -16.75, -31, 0.45096207, -3, -3, 0.45096207, -31, -3, 0.45096207, -48.75, -48.75, 0.45096207, -48.75, -48.75, 0.45096207, -3, -4.25, 0.45096207, -10.5, -3, 0.45096207, -17.5, -17.5, 0.45096207, -3, -8.5, 0.45096207, -7.25, -1, 0.70096207, -31, -1, 6.950962, -20.25, 1, 6.950962, -20.25, 1, 0.70096207, -31, 2.25, 0.45096207, -31.75, 2.25, 0.45096207, -48.75, -2.5, 0.45096207, -31.5, 11, 0.45096207, 0, 16.75, 0.45096207, 0, 16.75, 0.45096207, -2.25, 2.5, 0.45096207, -16.75, 4.25, 0.45096207, -10.5, 3.25, 0.45096207, -31, 10.5, 0.45096207, -4.25, 17.5, 0.45096207, -3, 3.25, 0.45096207, -17.5, 7.25, 0.45096207, -8.5, 31, 0.45096207, -3, 31.5, 0.45096207, -2, 49, 0.45096207, -2, 49, 0.45096207, -48.75, -7, 7.450962, 6, -3.75, 7.450962, 8.5, -1.25, 7.450962, 9, 6, 7.450962, 7, 8.5, 7.450962, 3.75, 9, 7.450962, 1.25, 7, 7.450962, -6, 3.75, 7.450962, -8.5, 1.25, 7.450962, -9, 8.5, 7.450962, -3.75, -6, 7.450962, -7, -8.5, 7.450962, -3.75, -9, 7.450962, -1.25, -3.75, 7.450962, -8.5, -8.5, 7.450962, 3.75, 3.75, 7.450962, 8.5, -31, 0.70096207, 1, -20.25, 6.950962, 1.25, -20.25, 6.950962, -1, -31, 0.70096207, -1, -31.5, 0.45096207, -2.5, -48.75, 0.45096207, 2.25, -31.75, 0.45096207, 2.25, 20.25, 6.950962, -1, 20.25, 6.950962, 1.25, 31, 0.70096207, 1, 31, 0.70096207, -1, 31.75, 0.45096207, 2.25, 49, 0.45096207, 2.25, -2.25, 0.45096207, 16.75, 0.25, 0.45096207, 16.75, 0, 0.45096207, 11, -16.75, 0.45096207, 2.5, -10.5, 0.45096207, 4.25, -3, 0.45096207, 45.75, -2, 0.45096207, 45, -3, 0.45096207, 31, -31, 0.45096207, 3.25, -48.75, 0.45096207, 49, -4.25, 0.45096207, 10.5, -3, 0.45096207, 17.5, -17.5, 0.45096207, 3.25, -8.5, 0.45096207, 7.25, -3, 0.45096207, 49, -2, 0.45096207, 31.5, 2.5, 0.45096207, 16.75, 4.25, 0.45096207, 10.5, 16.75, 0.45096207, 2.5, 10.5, 0.45096207, 4.25, 17.5, 0.45096207, 3.25, 3.25, 0.45096207, 31, 2, 0.45096207, 45, 3.25, 0.45096207, 45.75, 49, 0.45096207, 49, 31, 0.45096207, 3.25, 3.25, 0.45096207, 17.5, 7.25, 0.45096207, 8.5, 3.25, 0.45096207, 49, 2, 0.45096207, 31.75, 1, 0.70096207, 31, 1, 6.950962, 20.25, -1, 6.950962, 20.25, -1, 0.70096207, 31, -1, 0.95096207, 49, 1.25, 0.95096207, 49, 1, 0.95096207, 47, -1, 0.95096207, 47)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(10, 9, 8), PackedInt32Array(11, 15, 12), PackedInt32Array(12, 15, 13), PackedInt32Array(13, 15, 14), PackedInt32Array(10, 8, 17), PackedInt32Array(17, 8, 16), PackedInt32Array(4, 18, 7), PackedInt32Array(7, 18, 19), PackedInt32Array(16, 19, 17), PackedInt32Array(17, 19, 18), PackedInt32Array(17, 18, 11), PackedInt32Array(17, 11, 12), PackedInt32Array(23, 22, 20), PackedInt32Array(20, 22, 21), PackedInt32Array(23, 20, 24), PackedInt32Array(24, 20, 26), PackedInt32Array(24, 26, 25), PackedInt32Array(25, 26, 13), PackedInt32Array(26, 12, 13), PackedInt32Array(29, 28, 27), PackedInt32Array(9, 30, 8), PackedInt32Array(8, 30, 31), PackedInt32Array(32, 24, 25), PackedInt32Array(29, 27, 34), PackedInt32Array(34, 27, 33), PackedInt32Array(30, 35, 31), PackedInt32Array(31, 35, 36), PackedInt32Array(39, 38, 37), PackedInt32Array(32, 25, 37), PackedInt32Array(37, 25, 39), PackedInt32Array(39, 25, 40), PackedInt32Array(33, 36, 34), PackedInt32Array(34, 36, 35), PackedInt32Array(34, 35, 37), PackedInt32Array(37, 35, 32), PackedInt32Array(43, 42, 41), PackedInt32Array(46, 45, 44), PackedInt32Array(48, 47, 49), PackedInt32Array(49, 47, 50), PackedInt32Array(49, 50, 46), PackedInt32Array(52, 51, 53), PackedInt32Array(53, 51, 54), PackedInt32Array(53, 54, 49), PackedInt32Array(41, 55, 53), PackedInt32Array(44, 56, 43), PackedInt32Array(44, 43, 46), PackedInt32Array(46, 43, 41), PackedInt32Array(46, 41, 53), PackedInt32Array(46, 53, 49), PackedInt32Array(60, 59, 57), PackedInt32Array(57, 59, 58), PackedInt32Array(57, 63, 60), PackedInt32Array(60, 63, 61), PackedInt32Array(61, 63, 62), PackedInt32Array(61, 62, 15), PackedInt32Array(15, 11, 61), PackedInt32Array(67, 66, 64), PackedInt32Array(64, 66, 65), PackedInt32Array(67, 38, 66), PackedInt32Array(66, 38, 68), PackedInt32Array(68, 38, 69), PackedInt32Array(69, 38, 39), PackedInt32Array(72, 71, 70), PackedInt32Array(5, 6, 73), PackedInt32Array(73, 6, 74), PackedInt32Array(76, 75, 77), PackedInt32Array(77, 75, 78), PackedInt32Array(78, 75, 62), PackedInt32Array(62, 75, 79), PackedInt32Array(70, 81, 72), PackedInt32Array(72, 81, 80), PackedInt32Array(73, 74, 82), PackedInt32Array(82, 74, 83), PackedInt32Array(62, 63, 78), PackedInt32Array(75, 84, 79), PackedInt32Array(80, 81, 83), PackedInt32Array(83, 81, 82), PackedInt32Array(82, 81, 77), PackedInt32Array(82, 77, 78), PackedInt32Array(77, 85, 76), PackedInt32Array(71, 72, 86), PackedInt32Array(86, 72, 87), PackedInt32Array(27, 28, 88), PackedInt32Array(88, 90, 27), PackedInt32Array(27, 90, 89), PackedInt32Array(92, 91, 93), PackedInt32Array(93, 91, 95), PackedInt32Array(93, 95, 69), PackedInt32Array(93, 69, 94), PackedInt32Array(95, 68, 69), PackedInt32Array(86, 87, 96), PackedInt32Array(96, 87, 97), PackedInt32Array(94, 98, 93), PackedInt32Array(89, 90, 97), PackedInt32Array(97, 90, 96), PackedInt32Array(96, 90, 95), PackedInt32Array(96, 95, 91), PackedInt32Array(92, 99, 91), PackedInt32Array(103, 102, 100), PackedInt32Array(100, 102, 101), PackedInt32Array(103, 100, 85), PackedInt32Array(85, 100, 99), PackedInt32Array(85, 99, 92), PackedInt32Array(85, 92, 76), PackedInt32Array(107, 106, 104), PackedInt32Array(104, 106, 105)]
+agent_height = 5.0
+agent_radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rp2j6"]
+albedo_texture = ExtResource("3_rp2j6")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hw23t"]
+albedo_texture = ExtResource("5_r5uxk")
+metallic = 0.1
+metallic_specular = 0.08
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ryfec"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 10.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_o7bhh"]
+material = SubResource("StandardMaterial3D_ryfec")
+
+[sub_resource type="GDScript" id="GDScript_mimsd"]
+script/source = "extends Area3D
+"
+
+[sub_resource type="PrismMesh" id="PrismMesh_r5uxk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_r5uxk"]
+radius = 2.0
+
+[node name="Test Level 2" type="Node3D"]
+script = ExtResource("1_hw23t")
+
+[node name="Player Controller" parent="." instance=ExtResource("1_djtih")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 48)
+
+[node name="WorldEnvironment" parent="." instance=ExtResource("2_rp2j6")]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_mimsd")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D"]
+use_collision = true
+collision_layer = 35
+
+[node name="Box" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+size = Vector3(102, 102, 102)
+material = ExtResource("3_o7bhh")
+
+[node name="Void" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
+operation = 2
+size = Vector3(100, 100, 100)
+material = ExtResource("3_o7bhh")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+radius = 10.0
+height = 10.0
+sides = 16
+material = SubResource("StandardMaterial3D_rp2j6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 2, 25)
+size = Vector3(4, 3, 15)
+material = ExtResource("3_o7bhh")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(-1, -4.371139e-08, -7.5710346e-08, 0, 0.8660254, -0.5, 8.742278e-08, -0.5, -0.8660254, 0, 2, -25)
+size = Vector3(4, 3, 15)
+material = ExtResource("3_o7bhh")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(-4.371139e-08, 0.5, 0.8660254, 0, 0.8660254, -0.5, -1, -2.1855694e-08, -3.7855173e-08, 25, 2, 0)
+size = Vector3(4, 3, 15)
+material = ExtResource("3_o7bhh")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(-4.371139e-08, -0.5, -0.8660254, 0, 0.8660254, -0.5, 1, -2.1855694e-08, -3.7855173e-08, -25, 2, 0)
+size = Vector3(4, 3, 15)
+material = ExtResource("3_o7bhh")
+
+[node name="Spawn" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48)
+size = Vector3(4, 1, 4)
+material = SubResource("StandardMaterial3D_hw23t")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 98, 0)
+light_energy = 300.0
+light_indirect_energy = 300.0
+light_volumetric_fog_energy = 5.0
+light_size = 1.0
+shadow_enabled = true
+shadow_bias = 0.135
+shadow_opacity = 0.87
+spot_range = 120.0
+spot_angle = 50.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpotLight3D"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+mesh = SubResource("SphereMesh_o7bhh")
+
+[node name="HUD" parent="." instance=ExtResource("5_d6nfl")]
+
+[node name="Gun Pickup" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 40)
+collision_layer = 0
+collision_mask = 8
+script = SubResource("GDScript_mimsd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gun Pickup"]
+visible = false
+mesh = SubResource("PrismMesh_r5uxk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gun Pickup"]
+shape = SubResource("SphereShape3D_r5uxk")
+
+[node name="Cubic Combat Pistol Joined" parent="Gun Pickup" instance=ExtResource("8_ryfec")]
+transform = Transform3D(-4.371139e-09, 0, -0.1, 0, 0.1, 0, 0.1, 0, -4.371139e-09, 0, 0.5, 0)
+
+[node name="Gun Light" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.17364822, 0.9848077, 0, -0.9848077, 0.17364822, 0, 15, 42)
+light_energy = 5.0
+light_indirect_energy = 5.0
+spot_range = 25.0
+spot_angle = 10.0
+
+[node name="GunUnderLight" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 41)
+spot_angle = 30.0
+
+[node name="Layer 1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_mimsd")
+
+[node name="Layer 2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_ryfec")
+
+[node name="Next Level Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="area_entered" from="Gun Pickup" to="." method="_on_gun_pickup_area_entered"]
+[connection signal="finished" from="Layer 1" to="." method="_on_layer_1_finished"]
+[connection signal="timeout" from="Next Level Timer" to="." method="_on_next_level_timer_timeout"]
